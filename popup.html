@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<title>Subtitle Dictionary</title>
+<style>
+  :root { color-scheme: dark; }
+  body { width: 300px; margin: 0; padding: 18px; background: #1b202c; color: #e4e7ee; font: 14px/1.5 system-ui, sans-serif; box-sizing: border-box; }
+  h1 { margin: 0 0 2px; font-size: 16px; font-weight: 650; color: #fff; }
+  p { margin: 0; color: #a3acbf; font-size: 12.5px; }
+  label { display: block; margin-top: 14px; }
+  .check { display: flex; align-items: center; gap: 9px; }
+  .check input { width: 16px; height: 16px; margin: 0; accent-color: #ffc94d; }
+  select { display: block; width: 100%; margin-top: 4px; padding: 7px 9px; border: 1px solid #394154; border-radius: 8px; background: #2b3345; color: #fff; font: inherit; }
+  :is(select, input, button, a):focus-visible { outline: 2px solid #ffc94d; outline-offset: 2px; }
+  #offline { margin-top: 14px; }
+  button { width: 100%; margin-bottom: 4px; padding: 8px; border: 0; border-radius: 8px; background: #ffc94d; color: #1b202c; font: inherit; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: default; }
+  #words { margin: 14px 0 0; }
+  .note { margin-top: 16px; padding-top: 12px; border-top: 1px solid #343c4e; }
+</style>
+<h1>Subtitle Dictionary</h1>
+<p>Turn on subtitles, then click a word.</p>
+<button id="words">Saved words</button>
+<label class="check"><input type="checkbox" id="enabled" /> Look up words in subtitles</label>
+<label class="check"><input type="checkbox" id="pause" /> Pause the video while the card is open</label>
+<label>Translate into <select id="native"></select></label>
+<label>Subtitles are in <select id="source"></select></label>
+<div id="offline" hidden>
+  <button id="download">Download offline translation</button>
+  <p id="status">Translates whole lines on this computer, with no daily limit.</p>
+</div>
+<p class="note">Words you look up go to Wiktionary and Free Dictionary API. Lines are translated by MyMemory unless offline translation is installed. Saved words stay in this browser.</p>
+<script src="popup.js"></script>
+</html>

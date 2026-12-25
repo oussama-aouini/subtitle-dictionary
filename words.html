@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width" />
+<title>Saved words</title>
+<link rel="icon" href="icons/48.png" />
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #1b202c; color: #e4e7ee; font: 15px/1.55 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { margin: 0 0 20px; font-size: 26px; font-weight: 650; color: #fff; }
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; }
+  select, input { padding: 8px 11px; border: 1px solid #394154; border-radius: 8px; background: #2b3345; color: #fff; font: inherit; }
+  input { flex: 1; min-width: 180px; }
+  input::placeholder { color: #a3acbf; }
+  :is(select, input, button, summary, a):focus-visible { outline: 2px solid #ffc94d; outline-offset: 2px; }
+  #list { margin: 22px 0 0; padding: 0; list-style: none; }
+  #list > li { display: flex; align-items: flex-start; gap: 12px; border-top: 1px solid #343c4e; }
+  details { flex: 1; min-width: 0; }
+  summary { padding: 13px 0; cursor: pointer; overflow-wrap: anywhere; }
+  summary::marker { color: #a3acbf; }
+  .word { font-size: 18px; font-weight: 650; color: #fff; }
+  .trans { color: #ffc94d; }
+  .soft { color: #a3acbf; font-size: 13px; }
+  .body { padding: 0 0 18px 18px; overflow-wrap: anywhere; }
+  h2 { margin: 12px 0 2px; font-size: 13px; font-weight: 600; color: #a3acbf; }
+  ol { margin: 0; padding-inline-start: 22px; }
+  .body p { margin: 0 0 4px; }
+  a { color: inherit; }
+  button { margin-top: 12px; padding: 4px 10px; border: 0; border-radius: 6px; background: #2b3345; color: #e4e7ee; font: inherit; font-size: 13px; cursor: pointer; }
+  button:hover { background: #3a455d; }
+  #empty { margin-top: 28px; color: #a3acbf; }
+  #undo { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 10px; background: #2b3345; box-shadow: 0 8px 30px rgb(0 0 0 / .5); }
+  #undo button { margin: 0; background: #ffc94d; color: #1b202c; font-weight: 600; }
+  [hidden] { display: none !important; }
+</style>
+<main>
+  <h1>Saved words</h1>
+  <div class="tools">
+    <select id="lang" aria-label="Language"></select>
+    <input id="search" type="search" placeholder="Search words and translations" aria-label="Search words and translations" />
+  </div>
+  <ul id="list"></ul>
+  <p id="empty" hidden></p>
+</main>
+<div id="undo" role="status" hidden><span></span><button>Undo</button></div>
+<script src="words.js"></script>
+</html>
